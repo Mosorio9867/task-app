@@ -1,0 +1,28 @@
+<div class="container">
+    <div class="task-form">
+        <input type="text" [(ngModel)]="taskName" placeholder="Nombre de la tarea" required />
+        <input type="text" [(ngModel)]="taskDescription" placeholder="Descripción de la tarea" required />
+        <label>
+            <input type="checkbox" [(ngModel)]="taskCompleted" />
+            Tarea completada
+        </label>
+        <button (click)="addTask()">Agregar Tarea</button>
+    </div>
+    <input type="text" [(ngModel)]="searchQuery" (input)="onSearchQueryChange()" placeholder="Buscar por nombre..." />
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Completada</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of filteredTasks$ | async">
+                <td>{{ task.name }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.isCompleted ? 'SI' : 'NO' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
